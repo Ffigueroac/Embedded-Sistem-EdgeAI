@@ -81,7 +81,7 @@ flowchart LR
 ## Documentation
 
 The complete application note (design, PDN, layout guidelines, firmware, and
-troubleshooting) is available at [`docs/Nota_De_Aplicacion.pdf`](docs/Nota_De_Aplicacion.pdf).
+troubleshooting) is available at [`docs/Nota_De_Aplicacion.pdf`](Docs/Nota_De_Aplicacion.pdf).
 
 ## Licenses
 
