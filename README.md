@@ -54,9 +54,9 @@ flowchart LR
 ## Esquemáticos y PCB
 
 ![Potencia](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/esquematico_potencia.png)
-![Control y visión]()
-![Layout 2D]()
-![Render 3D]()
+![Control y visión](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/esquematico_control.png)
+![Layout 2D](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/pcb_layout_2d.png)
+![Render 3D](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/pcb_modelo_3d.png)
 
 ## Estructura del repositorio
 
