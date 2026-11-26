@@ -1,94 +1,94 @@
-# Nodo de Visión Artificial Embebido (Edge AI) con ESP32-S3 y OV2640
+# Embedded Computer Vision Node (Edge AI) with ESP32-S3 and OV2640
 
-Nodo autónomo para inspección visual y clasificación en línea industrial.
-Captura imágenes con un sensor OV2640, ejecuta inferencia TinyML (INT8) en el
-ESP32-S3 y acciona un servomotor de descarte en ≤ 200 ms, sin depender de
-servidores ni de la nube.
+Autonomous node for visual inspection and classification on industrial assembly lines.
+It captures images using an OV2640 sensor, runs TinyML (INT8) inference on the
+ESP32-S3, and actuates a sorting servomotor in ≤ 200 ms, without relying on
+external servers or the cloud.
 
-> **Estado del proyecto:** diseño de hardware completo (esquemático y PCB).
-> PCB en fabricación. Firmware y modelo de IA pendientes de la llegada de la placa.
+> **Project Status:** Hardware design complete (schematic and PCB).
+> PCB currently in fabrication. Firmware and AI model pending board arrival.
 
-| Componente | Estado |
+| Component | Status |
 |---|---|
-| Esquemático (Altium) | Completo |
-| Layout PCB | Completo, enviado a fabricar (Rev 1.0) |
-| Firmware | Pendiente |
-| Modelo TinyML | Pendiente |
+| Schematic (Altium) | Complete |
+| PCB Layout | Complete, sent for fabrication (Rev 1.0) |
+| Firmware | Pending |
+| TinyML Model | Pending |
 
-## Diagrama de bloques
+## Block Diagram
 
 ```mermaid
 flowchart LR
-    IN["Entrada 12 V DC<br/>bornera + fusible"] --> U1["U1 Buck<br/>12 V → 5 V"]
-    U1 -->|5 V| U2["U2 Buck<br/>5 V → 3,3 V"]
+    IN["12 V DC Input<br/>terminal block + fuse"] --> U1["U1 Buck<br/>12 V → 5 V"]
+    U1 -->|5 V| U2["U2 Buck<br/>5 V → 3.3 V"]
     U1 -->|5 V| SERVO["J4 Servomotor<br/>MG996R / MG90S"]
-    U2 -->|3,3 V| MCU
-    U2 -->|3,3 V| CAM
-    U2 -->|3,3 V| IMU
+    U2 -->|3.3 V| MCU
+    U2 -->|3.3 V| CAM
+    U2 -->|3.3 V| IMU
 
-    USB["USB-C nativo<br/>programación y consola"] <-->|D+ / D-| MCU
-    CAM["Cámara OV2640<br/>FPC 24 pines"] -->|"BUS_DVP 8 bits<br/>PCLK, VSYNC, HREF"| MCU
+    USB["Native USB-C<br/>flashing & console"] <-->|D+ / D-| MCU
+    CAM["OV2640 Camera<br/>24-pin FPC"] -->|"8-bit BUS_DVP<br/>PCLK, VSYNC, HREF"| MCU
     MCU -->|"XCLK + SCCB"| CAM
     IMU["IMU LSM6DS3TR-C"] <-->|"I2C 0x6A + INT1"| MCU
-    MCU["ESP32-S3-WROOM-1-N8R2<br/>2×LX7, 8 MB Flash, 2 MB PSRAM"] -->|"PWM 50 Hz (IO21) + R16"| SERVO
+    MCU["ESP32-S3-WROOM-1-N8R2<br/>2×LX7, 8 MB Flash, 2 MB PSRAM"] -->|"50 Hz PWM (IO21) + R16"| SERVO
 ```
 
-## Características
+## Features
 
-- MCU: ESP32-S3-WROOM-1-N8R2 (dual-core 240 MHz, instrucciones vectoriales para INT8)
-- Cámara: OV2640 2 MP por FPC de 24 pines (paso 0,5 mm), bus paralelo DVP
-- IMU: LSM6DS3TR-C de 6 ejes por I2C
-- Actuador: servomotor de 5 V con banco de reserva de 400 µF
-- Alimentación: 12 V DC, topología Dual-Buck en cascada (12→5→3,3 V)
-- Programación y depuración por USB nativo, sin puente USB-UART externo
+- MCU: ESP32-S3-WROOM-1-N8R2 (dual-core 240 MHz, vector instructions for INT8)
+- Camera: 2 MP OV2640 via 24-pin FPC (0.5 mm pitch), parallel DVP bus
+- IMU: 6-axis LSM6DS3TR-C over I2C
+- Actuator: 5 V servomotor with a 400 µF reservoir capacitor bank
+- Power Supply: 12 V DC, cascaded Dual-Buck topology (12→5→3.3 V)
+- Programming and debugging via native USB, no external USB-UART bridge required
 
-## Presupuesto de potencia
+## Power Budget
 
-| Carga | Riel | Inom | Imax |
+| Load | Rail | Inom | Imax |
 |---|---|---|---|
-| ESP32-S3 | 3,3 V | 150 mA | 500 mA |
-| Cámara OV2640 | 3,3 V | 80 mA | 150 mA |
-| IMU + LED | 3,3 V | 15 mA | 30 mA |
-| Servo MG996R | 5,0 V | 300 mA | 1500 mA |
+| ESP32-S3 | 3.3 V | 150 mA | 500 mA |
+| OV2640 Camera | 3.3 V | 80 mA | 150 mA |
+| IMU + LED | 3.3 V | 15 mA | 30 mA |
+| MG996R Servo | 5.0 V | 300 mA | 1500 mA |
 
-## Esquemáticos y PCB
+## Schematics and PCB
 
-![Potencia](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/esquematico_potencia.png)
-![Control y visión](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/esquematico_control.png)
-![Layout 2D](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/pcb_layout_2d.png)
-![Render 3D](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/pcb_modelo_3d.png)
+![Power](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/esquematico_potencia.png)
+![Control and Vision](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/esquematico_control.png)
+![2D Layout](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/pcb_layout_2d.png)
+![3D Render](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/pcb_modelo_3d.png)
 
-## Estructura del repositorio
+## Repository Structure
 
-| Carpeta | Contenido |
+| Folder | Contents |
 |---|---|
-| `hardware/altium/` | Proyecto de Altium Designer (esquemáticos y PCB) |
-| `hardware/manufacturing/` | Gerbers, BOM y pick and place |
-| `hardware/outputs/` | Esquemáticos y layout en PDF |
-| `firmware/` | Firmware del ESP32-S3 (pendiente) |
-| `ml/` | Entrenamiento y cuantización del modelo (pendiente) |
-| `docs/` | Nota de aplicación e imágenes |
+| `hardware/altium/` | Altium Designer project (schematics and PCB) |
+| `hardware/manufacturing/` | Gerbers, BOM, and Pick & Place files |
+| `hardware/outputs/` | Schematics and PCB layout in PDF |
+| `firmware/` | ESP32-S3 firmware (pending) |
+| `ml/` | Model training and quantization (pending) |
+| `docs/` | Application note and images |
 
-## Flujo de software previsto
+## Planned Software Workflow
 
-1. **Entrenamiento (PC / nube):** captura de imágenes, data augmentation y transfer
-   learning tipo MobileNet en Edge Impulse o Colab; reescalado a 96×96 y
-   cuantización INT8; exportación a `model.h`.
-2. **En la placa:** configuración del OV2640 por SCCB, captura por DMA (LCD_CAM),
-   inferencia con TensorFlow Lite Micro y PWM de 50 Hz al servo si la probabilidad
-   de defecto supera el umbral.
+1. **Training (PC / cloud):** Image capture, data augmentation, and MobileNet-style
+   transfer learning in Edge Impulse or Google Colab; rescaling to 96×96 and
+   INT8 quantization; export to `model.h`.
+2. **On-board:** OV2640 configuration via SCCB, DMA frame capture (`LCD_CAM`),
+   inference with TensorFlow Lite Micro, and 50 Hz PWM actuation of the servo if
+   the defect probability exceeds the threshold.
 
-## Documentación
+## Documentation
 
-La nota de aplicación completa (diseño, PDN, reglas de layout, firmware y
-diagnóstico de fallos) está en [`docs/Nota_De_Aplicacion.pdf`](docs/Nota_De_Aplicacion.pdf).
+The complete application note (design, PDN, layout guidelines, firmware, and
+troubleshooting) is available at [`docs/Nota_De_Aplicacion.pdf`](docs/Nota_De_Aplicacion.pdf).
 
-## Licencias
+## Licenses
 
 - Hardware: CERN-OHL-P
 - Firmware: MIT
-- Documentación: CC BY-SA 4.0
+- Documentation: CC BY-SA 4.0
 
-## Autor
+## Author
 
-Francisco Figueroa Cervera, ffigueroac@unal.edu.co , Universidad Nacional De Colombia.
+Francisco Figueroa Cervera, ffigueroac@unal.edu.co, Universidad Nacional de Colombia.
