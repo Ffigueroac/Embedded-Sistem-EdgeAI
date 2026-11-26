@@ -1,0 +1,47 @@
+================================================================================
+LIBRARIES REQUIRED FOR THE VISION SCRIPT AND HOW TO INSTALL THEM IN VS CODE
+================================================================================
+
+1. EXTERNAL LIBRARIES REQUIRED (INSTALL VIA PIP)
+--------------------------------------------------------------------------------
+- opencv-python  : Captures the MJPEG stream, resizes frames, converts to HSV,
+                   applies morphological filters, finds contours, and draws
+                   overlays on the video.
+- numpy          : Handles matrix arrays for HSV masks and color ranges.
+- flask          : Runs the web server and REST API on port 5000 (control
+                   panel, HSV sliders, auto/manual mode, and /video & /mascara
+                   feeds).
+
+2. PYTHON STANDARD LIBRARY MODULES (BUILT-IN, NO PIP NEEDED)
+--------------------------------------------------------------------------------
+- csv, os, time, socket, queue, threading, urllib.request, collections, datetime
+
+3. HOW TO INSTALL THEM IN VISUAL STUDIO CODE
+--------------------------------------------------------------------------------
+Step 1: Make sure Python 3 is installed on your computer.
+Step 2: Open your script folder in VS Code.
+Step 3: Open the integrated terminal in VS Code:
+        - Shortcut: Ctrl + `  (or Ctrl + ñ on Spanish layouts)
+        - Top menu: Terminal -> New Terminal
+Step 4: (Recommended) Create and activate a virtual environment in the terminal:
+        - On Windows:
+            python -m venv .venv
+            .\.venv\Scripts\Activate.ps1
+        - On Linux / macOS:
+            python3 -m venv .venv
+            source .venv/bin/activate
+Step 5: Install the libraries by running in the VS Code terminal:
+        pip install opencv-python numpy flask
+Step 6: Select the right interpreter in VS Code to avoid editor warnings:
+        - Press Ctrl + Shift + P
+        - Type and select: "Python: Select Interpreter"
+        - Choose the environment (.venv or the Python installation where you
+          installed the packages).
+
+4. RUNNING THE SCRIPT
+--------------------------------------------------------------------------------
+1) Connect your PC's Wi-Fi to the "ESP32CAM" network (expected IP: 192.168.4.1).
+2) In the VS Code terminal, run:
+        python your_script_name.py
+3) Open your browser at:
+        http://localhost:5000

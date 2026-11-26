@@ -1,0 +1,69 @@
+================================================================================
+REQUIREMENTS TO FLASH THE FIRMWARE ONTO THE ESP32-CAM (POC)
+================================================================================
+
+1. REQUIRED HARDWARE
+--------------------------------------------------------------------------------
+- ESP32-CAM board with built-in OV2640 camera sensor (and PSRAM enabled).
+- 128x64 I2C OLED display (0.96" SSD1306 or 1.3" SH1106).
+- USB-to-UART converter (CP2102, CH340G, or FTDI) with jumper wires (Dupont).
+  (Note: Avoid powering the whole board from the 3.3V pin of the USB-UART
+  adapter if voltage drops occur; power via the 5V pin and share GND).
+- Jumper wire to bridge IO0 to GND during firmware upload.
+
+2. PHYSICAL CONNECTIONS (CODE PINOUT)
+--------------------------------------------------------------------------------
+OLED Display (Software I2C):
+  - SDA  -> GPIO 15
+  - SCL  -> GPIO 14
+  - VCC  -> 3.3V (or 5V depending on the OLED module)
+  - GND  -> GND
+
+Programming / Serial Monitor (UART0):
+  - U0T (ESP32-CAM TX) -> RX on USB-UART converter
+  - U0R (ESP32-CAM RX) -> TX on USB-UART converter
+  - 5V                 -> 5V on USB-UART converter
+  - GND                -> GND on USB-UART converter
+
+Flashing Mode:
+  - Connect IO0 -> GND before uploading the code.
+  - Disconnect IO0 -> GND and press RST after the upload finishes.
+
+3. SOFTWARE ENVIRONMENT (VS CODE + PLATFORMIO)
+--------------------------------------------------------------------------------
+- Visual Studio Code.
+- "PlatformIO IDE" extension installed in VS Code.
+- USB drivers for the serial converter installed on your operating system
+  (CP210x or CH340) so the COM port shows up.
+
+4. PROJECT CONFIGURATION (platformio.ini)
+--------------------------------------------------------------------------------
+Make sure your environment is configured with PSRAM and the U8g2 library:
+
+[env:esp32cam]
+platform = espressif32
+board = esp32cam
+framework = arduino
+monitor_speed = 115200
+upload_speed = 460800
+build_flags =
+    -DBOARD_HAS_PSRAM
+    -mfix-esp32-psram-cache-issue
+lib_deps =
+    olikraus/U8g2
+
+5. STEPS TO BUILD, UPLOAD, AND VERIFY
+--------------------------------------------------------------------------------
+1) Open the firmware folder in VS Code and wait for PlatformIO to download
+   the espressif32 platform and the U8g2 library.
+2) Bridge IO0 -> GND and connect the USB-UART adapter to your PC.
+3) Close any open Serial Monitor so it does not lock the COM port.
+4) Click "Upload" (arrow ->) on the PlatformIO bottom toolbar.
+   - If it does not connect automatically, when you see connecting dots in the
+     console, press and release the RST button on the ESP32-CAM.
+5) Once the upload completes, remove the IO0 -> GND jumper and press RST.
+6) Open the "Serial Monitor" (plug icon) at 115200 baud.
+7) Verify that it prints:
+   - PSRAM: SI
+   - Wi-Fi AP network: ESP32CAM (password: 12345678)
+   - IP / Stream: http://192.168.4.1:81/stream
