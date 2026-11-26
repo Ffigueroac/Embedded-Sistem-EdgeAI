@@ -53,7 +53,7 @@ flowchart LR
 
 ## Esquemáticos y PCB
 
-![Potencia](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/tree/main/Docs)
+![Potencia](https://github.com/Ffigueroac/Embedded-Sistem-EdgeAI/blob/main/Docs/pcb_layout_2d.png)
 ![Control y visión](docs/img/esquematico_control.png)
 ![Layout 2D](docs/img/layout_2d.png)
 ![Render 3D](docs/img/render_3d.png)
